@@ -1,0 +1,8 @@
+test-pages
+node_modules
+dist
+.env
+.env.local
+.next
+.turbo
+.vite
