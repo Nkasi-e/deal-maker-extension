@@ -18,12 +18,32 @@
 
 @layer components {
   /* All DealMaker UI scoped under .dealmaker-overlay or .dealmaker-badge */
-  .dealmaker-overlay *,
-  .dealmaker-overlay *::before,
-  .dealmaker-overlay *::after {
+  .dealmaker-overlay {
+    /* Protect against hostile host styles (Temu, etc.) */
     box-sizing: border-box;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
     line-height: 1.5;
+    font-size: 14px;
+    text-transform: none;
+    word-break: normal;
+    white-space: normal;
+  }
+
+  .dealmaker-overlay *,
+  .dealmaker-overlay *::before,
+  .dealmaker-overlay *::after {
+    box-sizing: inherit;
+    font-family: inherit;
+    line-height: inherit;
+    text-transform: none;
+  }
+
+  .dealmaker-overlay p,
+  .dealmaker-overlay span,
+  .dealmaker-overlay a,
+  .dealmaker-overlay li {
+    word-break: normal;
+    white-space: normal;
   }
 
   .dm-card {
