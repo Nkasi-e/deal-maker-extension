@@ -1,5 +1,15 @@
 export type PageType = "product" | "saas" | "marketplace" | "unknown";
 
+/**
+ * High-level intent mode derived from the page type and host signals.
+ * Drives the overlay's visual theme, section ordering, and CTA language.
+ *
+ * - "negotiate"  → peer-to-peer or quote-based marketplace (eBay, Alibaba, Etsy "Make Offer")
+ * - "compare"    → fixed-price e-commerce product page (Amazon, Walmart, Shopify stores …)
+ * - "subscribe"  → SaaS / subscription pricing page (Notion, Slack, Linear …)
+ */
+export type DealMode = "negotiate" | "compare" | "subscribe";
+
 export interface DetectedPrice {
   amount: number;
   currency: string;
@@ -9,6 +19,8 @@ export interface DetectedPrice {
 
 export interface DetectedContext {
   pageType: PageType;
+  /** Resolved deal mode — drives overlay theme + section ordering */
+  dealMode: DealMode;
   title: string;
   vendor?: string;
   url: string;
@@ -18,6 +30,18 @@ export interface DetectedContext {
   priceContext?: string;
   /** False on listing / category / search pages — we only analyse single product pages */
   isProductDetailPage?: boolean;
+  /** True only when SaaS page is an actual pricing/plans page */
+  isSaasPricingPage?: boolean;
+  /** Parsed SaaS plans when pricing table/cards are detected */
+  saasPlans?: SaaSPlan[];
+}
+
+export interface SaaSPlan {
+  name: string;
+  price: number;
+  currency: string;
+  billingInterval?: string;
+  features?: string[];
 }
 
 export interface BestPriceInsight {
@@ -45,6 +69,7 @@ export interface AlternativeProduct {
   name: string;
   priceInfo: string;
   url?: string;
+  merchantSource?: string;
   /** One-line headline reason to consider */
   whyConsider: string;
   /** 2–3 short bullet pros */

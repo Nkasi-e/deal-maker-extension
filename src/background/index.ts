@@ -1,4 +1,4 @@
-import { buildDealInsights } from "./api";
+import { buildDealInsights } from "./api/index";
 import type { DetectedContext } from "../types/pricing";
 
 chrome.runtime.onMessage.addListener(
